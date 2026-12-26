@@ -1,3 +1,248 @@
-/* You can add global styles to this file, and also import other style files */
-
+@import '@fontsource/maple-mono/400.css';
+@import '@fontsource/maple-mono/500.css';
+@import '@fontsource/maple-mono/600.css';
+@import '@fontsource/maple-mono/700.css';
 @import 'tailwindcss';
+
+/* Class-based and data-attribute dark mode support (e.g. <html class="dark"> or <html data-theme="dark">) */
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Warm Sketchbook Fintech ("Finanzas") Design Tokens
+ * --------------------------------------------------
+ * Static brand scales, typography, radii, and tactile ink shadows exposed as Tailwind v4 utilities.
+ */
+@theme {
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  --font-mono: 'Maple Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Warm Paper & Parchment Scale */
+  --color-paper-50: #fcfaf4;
+  --color-paper-100: #faf6ec;
+  --color-paper-200: #f6f1e5;
+  --color-paper-300: #efe9dc;
+  --color-paper-400: #e8e1d1;
+  --color-paper-500: #d8cfbc;
+  --color-paper-600: #bfb49e;
+
+  /* Espresso Ink & Dark Mode Neutral Scale */
+  --color-ink-50: #f5f0e6;
+  --color-ink-100: #e4ddd0;
+  --color-ink-200: #c4bbb0;
+  --color-ink-300: #9a9084;
+  --color-ink-400: #786f64;
+  --color-ink-500: #5c544b;
+  --color-ink-600: #3d3630;
+  --color-ink-700: #2a2521;
+  --color-ink-800: #221e1b;
+  --color-ink-900: #1c1917;
+  --color-ink-950: #141210;
+
+  /* Sage Green — Primary Actions, Income, Active Navigation, Checking Account */
+  --color-sage-50: #f2f6f1;
+  --color-sage-100: #e1ebe0;
+  --color-sage-200: #c5d7c2;
+  --color-sage-300: #a8bfa2;
+  --color-sage-400: #93ae8d;
+  --color-sage-500: #849d7d;
+  --color-sage-600: #688162;
+  --color-sage-700: #435b3f;
+  --color-sage-800: #334630;
+  --color-sage-900: #243222;
+
+  /* Warm Ochre — Brand Wallet Accent, Savings Account, Cooldown Timers, Warnings */
+  --color-ochre-50: #fbf5eb;
+  --color-ochre-100: #f5e6cc;
+  --color-ochre-200: #eccf9f;
+  --color-ochre-300: #e5bc7e;
+  --color-ochre-400: #dba962;
+  --color-ochre-500: #d29d54;
+  --color-ochre-600: #b27c34;
+  --color-ochre-700: #8a5d1e;
+  --color-ochre-800: #684516;
+  --color-ochre-900: #4a3110;
+
+  /* Terracotta Coral — Expenses, Budget Limit Alerts, Destructive Actions */
+  --color-terracotta-50: #fbf2ef;
+  --color-terracotta-100: #f6dfd9;
+  --color-terracotta-200: #ecc0b4;
+  --color-terracotta-300: #e29983;
+  --color-terracotta-400: #d5846d;
+  --color-terracotta-500: #c9735b;
+  --color-terracotta-600: #b35941;
+  --color-terracotta-700: #9e442d;
+  --color-terracotta-800: #7a3422;
+  --color-terracotta-900: #572518;
+
+  /* Slate Blue — Credit Card Account, Transport Category, Security & Info Badges */
+  --color-slate-blue-50: #f2f5f8;
+  --color-slate-blue-100: #e1e8ef;
+  --color-slate-blue-200: #c3d1df;
+  --color-slate-blue-300: #9fb3c8;
+  --color-slate-blue-400: #889fb7;
+  --color-slate-blue-500: #758ba3;
+  --color-slate-blue-600: #586e86;
+  --color-slate-blue-700: #3d5268;
+  --color-slate-blue-800: #2e3e4f;
+  --color-slate-blue-900: #202b37;
+
+  /* Signature Rounded Radii */
+  --radius-card: 1.25rem;
+  --radius-field: 0.75rem;
+  --radius-chip: 0.625rem;
+  --radius-pill: 9999px;
+
+  /* Snappy Tactile Motion */
+  --ease-tactile: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/*
+ * Adaptive Light / Dark Semantic Tokens
+ * -------------------------------------
+ * Light Mode = Warm Ivory Parchment & Espresso Ink
+ * Dark Mode  = Deep Warm Espresso & Cream Ink
+ */
+:root {
+  color-scheme: light;
+
+  --surface-canvas: var(--color-paper-300);
+  --surface-page: var(--color-paper-200);
+  --surface-card: var(--color-paper-400);
+  --surface-elevated: var(--color-paper-100);
+  --surface-input: var(--color-paper-100);
+
+  --text-primary: #1e1b18;
+  --text-secondary: var(--color-ink-500);
+  --text-muted: var(--color-ink-400);
+  --text-on-accent: #1e1b18;
+  --text-on-active-pill: var(--color-paper-100);
+
+  --surface-active-pill: #231f1c;
+
+  --border-ink-strong: #231f1c;
+  --border-ink-subtle: #cfc6b4;
+
+  --text-positive: var(--color-sage-700);
+  --text-negative: var(--color-terracotta-700);
+  --text-warning: var(--color-ochre-700);
+  --text-info: var(--color-slate-blue-700);
+
+  --shadow-ink-color: rgb(35 31 28 / 0.9);
+  --paper-grain-dot: rgb(35 31 28 / 0.035);
+}
+
+.dark,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --surface-canvas: var(--color-ink-950);
+  --surface-page: var(--color-ink-900);
+  --surface-card: var(--color-ink-700);
+  --surface-elevated: var(--color-ink-600);
+  --surface-input: var(--color-ink-800);
+
+  --text-primary: var(--color-ink-50);
+  --text-secondary: var(--color-ink-200);
+  --text-muted: var(--color-ink-300);
+  --text-on-accent: #1e1b18;
+  --text-on-active-pill: var(--color-ink-900);
+
+  --surface-active-pill: var(--color-ink-50);
+
+  --border-ink-strong: #6e6459;
+  --border-ink-subtle: var(--color-ink-600);
+
+  --text-positive: var(--color-sage-300);
+  --text-negative: var(--color-terracotta-300);
+  --text-warning: var(--color-ochre-300);
+  --text-info: var(--color-slate-blue-300);
+
+  --shadow-ink-color: rgb(10 9 8 / 0.85);
+  --paper-grain-dot: rgb(245 240 230 / 0.03);
+}
+
+/* Expose adaptive semantic variables as first-class Tailwind utilities (e.g. bg-page, bg-card, text-ink, border-ink) */
+@theme inline {
+  --color-canvas: var(--surface-canvas);
+  --color-page: var(--surface-page);
+  --color-card: var(--surface-card);
+  --color-elevated: var(--surface-elevated);
+  --color-input: var(--surface-input);
+  --color-active-pill: var(--surface-active-pill);
+
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-on-accent: var(--text-on-accent);
+  --color-on-active-pill: var(--text-on-active-pill);
+
+  --color-stroke: var(--border-ink-strong);
+  --color-stroke-subtle: var(--border-ink-subtle);
+
+  --color-positive: var(--text-positive);
+  --color-negative: var(--text-negative);
+  --color-warning: var(--text-warning);
+  --color-info: var(--text-info);
+
+  --shadow-ink-sm: 0 1.5px 0 0 var(--shadow-ink-color);
+  --shadow-ink: 0 2.5px 0 0 var(--shadow-ink-color);
+  --shadow-ink-lg: 0 4px 0 0 var(--shadow-ink-color);
+  --shadow-focus-sage: 0 0 0 3px color-mix(in oklab, var(--color-sage-500) 38%, transparent);
+  --shadow-focus-ochre: 0 0 0 3px color-mix(in oklab, var(--color-ochre-500) 40%, transparent);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--surface-page);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--surface-page);
+    color: var(--text-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Custom Tailwind v4 utilities (composable with hover:, focus-visible:, dark:, md:, etc.) */
+@utility border-ink {
+  border-width: 1.75px;
+  border-style: solid;
+  border-color: var(--border-ink-strong);
+}
+
+@utility border-ink-accent {
+  border-width: 1.75px;
+  border-style: solid;
+  border-color: #1e1b18;
+}
+
+@utility border-ink-subtle {
+  border-width: 1.5px;
+  border-style: solid;
+  border-color: var(--border-ink-subtle);
+}
+
+@utility tabular-financial {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@utility bg-paper-grain {
+  background-image: radial-gradient(var(--paper-grain-dot) 1px, transparent 0);
+  background-size: 18px 18px;
+}
