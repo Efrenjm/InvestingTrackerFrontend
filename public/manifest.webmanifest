@@ -1,6 +1,8 @@
 {
-  "name": "frontend",
-  "short_name": "frontend",
+  "name": "Finanzas",
+  "short_name": "Finanzas",
+  "theme_color": "#F6F1E5",
+  "background_color": "#EFE9DC",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",
